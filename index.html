@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+        h1 {
+            padding-top: 20px;
+            text-align: center;
+        }
+        .main {
+            background-color: rgb(181, 176, 178);
+            height: 400px;
+            width: 400px;
+            margin: 100px 0px 0px 560px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        #first,
+        #second {
+            height: 50px;
+            width: 150px;
+            border-radius: 5px;
+            margin: 55px 0px 0px 30px;
+            font: 2.2em sans-serif;
+            text-align: center;
+        }
+        #btn {
+            margin: 30px 20px 0px 40px;
+            height: 40px;
+            border-radius: 5px;
+            width: 130px;
+            font: 1.5em sans-serif;
+        }
+        #ope {
+            margin: 30px 30px 0px 50px;
+            height: 50px;
+            border-radius: 5px;
+            width: 100px;
+            text-align: center;
+            font: 2em sans-serif;
+        }
+        #result {
+            margin: 40px 0px 0px 83px;
+            padding-top: 10px;
+            height: 65px;
+            border-radius: 5px;
+            width: 224px;
+            border: 2px;
+            background-color: blanchedalmond;
+            text-align: center;
+            font: 1.5em sans-serif;
+        }
+    </style>    
+</head>
+
+<body>
+
+    <div class="main">
+        <h1>Calculator</h1>
+        <div class="special1">     
+            <input type="text" id="first" placeholder="0">
+            <input type="text" id="second" placeholder="0">
+        </div>
+        <div class="special2">
+            <select id="ope">
+                <option value="+">+</option>
+                <option value="-">-</option>
+                <option value="*">*</option>
+                <option value="/">/</option>
+                <option value="%">%</option>
+            </select>
+            <button id="btn">Calculate</button>
+        </div>
+        <p id="result">Ans is</p>
+    </div>
+
+    <script>
+
+        let newBtn = document.querySelector("#btn");
+        let newResult = document.querySelector("#result");
+        
+
+        newBtn.addEventListener("click", calculate);
+        
+        function calculate() {
+
+           let newValue1 = document.getElementById('first').value;
+           let newValue2 = document.getElementById('second').value;
+           let newSign = document.getElementById('ope').value;
+
+            if (newSign === '+') {
+                let sum = 0;
+                sum = parseInt(newValue1) + parseInt(newValue2);    
+                newResult.innerText = `Ans of summation is ${sum}`;
+            }
+            else if (newSign === '-') {
+                let minus = 0;
+                minus = parseInt(newValue1) - parseInt(newValue2);        
+                newResult.innerText = `Ans of subtraction is ${minus}`;
+            }
+            else if (newSign === '*') {
+                let multi = 0;
+                multi = parseInt(newValue1) * parseInt(newValue2);     
+                newResult.innerText = `Ans of multiplication is ${multi}`;
+            }
+            else if (newSign === '/') {
+                let divide = 0;
+                divide = parseInt(newValue1) / parseInt(newValue2);    
+                newResult.innerText = `Ans of division is ${divide}`;
+            }
+            else if (newSign === '%') {
+                let modulo = 0;
+                modulo = parseInt(newValue1) % parseInt(newValue2);    
+                newResult.innerText = `Ans of modulo is ${modulo}`;
+            }
+        }
+
+    </script>
+</body>
+
+</html>
